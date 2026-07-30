@@ -1,4 +1,4 @@
-package com.example.worrydoll.infra.ai.property;
+package com.example.worrydoll.infra.property;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

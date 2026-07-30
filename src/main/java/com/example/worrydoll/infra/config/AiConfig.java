@@ -1,7 +1,11 @@
-package com.example.worrydoll.infra.ai.config;
+package com.example.worrydoll.infra.config;
 
-import com.example.worrydoll.infra.ai.property.CloudflareProperties;
+import com.example.worrydoll.infra.property.CloudflareProperties;
+import com.example.worrydoll.infra.property.GroqProperties;
+import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.ai.openai.OpenAiEmbeddingModel;
 import org.springframework.ai.openai.OpenAiEmbeddingOptions;
 import org.springframework.context.annotation.Bean;
@@ -15,6 +19,16 @@ public class AiConfig {
                 .options(OpenAiEmbeddingOptions.builder()
                         .baseUrl(cf.baseUrl())
                         .apiKey(cf.apiKey())
+                        .build())
+                .build();
+    }
+
+    @Bean
+    public ChatModel groqChatModel(GroqProperties groq) {
+        return OpenAiChatModel.builder()
+                .options(OpenAiChatOptions.builder()
+                        .baseUrl(groq.baseUrl())
+                        .apiKey(groq.apiKey())
                         .build())
                 .build();
     }
