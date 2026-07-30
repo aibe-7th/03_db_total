@@ -8,6 +8,7 @@
 <section style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
     <h1>걱정인형과 대화하기</h1>
     <jsp:include page="../components/userForm.jsp"/>
+    <jsp:include page="../components/chatForm.jsp"/>
 </section>
 </body>
 </html>

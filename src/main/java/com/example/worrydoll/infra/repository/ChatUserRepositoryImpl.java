@@ -2,7 +2,7 @@ package com.example.worrydoll.infra.repository;
 
 import com.example.worrydoll.domain.entity.ChatUser;
 import com.example.worrydoll.domain.repository.ChatUserRepository;
-import com.example.worrydoll.infra.entity.ChatUserJPAEntity;
+import com.example.worrydoll.infra.entity.ChatUserJpaEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -15,13 +15,13 @@ public class ChatUserRepositoryImpl implements ChatUserRepository {
 
     @Override
     public ChatUser create(ChatUser chatUser) {
-        return repository.save(ChatUserJPAEntity.fromEntity(chatUser)).toEntity();
+        return repository.save(ChatUserJpaEntity.fromEntity(chatUser)).toEntity();
     }
 
     @Override
     public Optional<ChatUser> findByName(String name) {
         return repository
                 .findByName(name)
-                .map(ChatUserJPAEntity::toEntity);
+                .map(ChatUserJpaEntity::toEntity);
     }
 }

@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @MappedSuperclass
 @Getter
 @EntityListeners(AuditingEntityListener.class)
-public class BaseEntity {
+public class BaseJpaEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
